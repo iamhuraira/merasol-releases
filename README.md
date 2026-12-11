@@ -15,7 +15,7 @@ No source code lives here — only the files you install.
 
 | App | For | Windows download | Web version |
 |---|---|---|---|
-| **MeraDarzii** | Tailor shops — orders, measurements, payments | [**Get the latest →**](../../releases/tag/maradarzii-latest) | [darzi.merasol.pk](https://darzi.merasol.pk) |
+| **MeraDarzii** | Tailor shops — orders, measurements, payments | [**Get the latest →**](../../releases/tag/meradarzii-latest) | [darzi.merasol.pk](https://darzi.merasol.pk) |
 | **MeraKarobar** | Shops — POS, stock, sales, khata | *Coming soon* | [karobar.merasol.pk](https://karobar.merasol.pk) |
 | **MeraDawatNama** | — | *Coming soon* | — |
 | **MeraSchool** | — | *Coming soon* | — |
@@ -51,16 +51,16 @@ Every app has its own name prefix, so its releases sit together.
 
 | Release name | What it is | Who it's for |
 |---|---|---|
-| `maradarzii-latest` | Always the **newest** MeraDarzii | ✅ Shops — download this one |
-| `maradarzii-v1.2.3` | One exact version, kept for history | Going back to an older version |
-| `maradarzii-test-latest` | Newest **test** build | ⚠️ Testing only — not for shops |
-| `maradarzii-test-v1.2.3` | One exact test build | ⚠️ Testing only |
+| `meradarzii-latest` | Always the **newest** MeraDarzii | ✅ Shops — download this one |
+| `meradarzii-v1.2.3` | One exact version, kept for history | Going back to an older version |
+| `meradarzii-test-latest` | Newest **test** build | ⚠️ Testing only — not for shops |
+| `meradarzii-test-v1.2.3` | One exact test build | ⚠️ Testing only |
 
 MeraKarobar will follow the same pattern (`merakarobar-latest`, …) when its
 desktop app is released.
 
 > Tip: on the [Releases](../../releases) page, type the app name (for example
-> `maradarzii`) into the search box to see only that app.
+> `meradarzii`) into the search box to see only that app.
 
 ---
 
@@ -76,7 +76,6 @@ desktop app is released.
   install next to the real app and never update it.
 - Never delete or rename a `-latest` release: installed apps would stop
   getting updates.
-- The tag prefix stays `maradarzii-` (the app's original name) on purpose:
-  installed apps look for exactly that name.
+- Installed apps look for exactly `meradarzii-latest` (or `meradarzii-test-latest`), so never rename it.
 
 </details>
