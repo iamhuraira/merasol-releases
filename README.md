@@ -16,7 +16,7 @@ No source code lives here — only the files you install.
 | App | For | Windows download | Web version |
 |---|---|---|---|
 | **MeraDarzii** | Tailor shops — orders, measurements, payments | [**Get the latest →**](../../releases/tag/meradarzii-latest) | [darzi.merasol.pk](https://darzi.merasol.pk) |
-| **MeraKarobar** | Shops — POS, stock, sales, khata | *Coming soon* | [karobar.merasol.pk](https://karobar.merasol.pk) |
+| **MeraKarobar** | Shops — POS, stock, sales, khata | *Coming soon* ([will be here](../../releases/tag/merakarobar-latest)) | [karobar.merasol.pk](https://karobar.merasol.pk) |
 | **MeraDawatNama** | — | *Coming soon* | — |
 | **MeraSchool** | — | *Coming soon* | — |
 
@@ -55,9 +55,10 @@ Every app has its own name prefix, so its releases sit together.
 | `meradarzii-v1.2.3` | One exact version, kept for history | Going back to an older version |
 | `meradarzii-test-latest` | Newest **test** build | ⚠️ Testing only — not for shops |
 | `meradarzii-test-v1.2.3` | One exact test build | ⚠️ Testing only |
-
-MeraKarobar will follow the same pattern (`merakarobar-latest`, …) when its
-desktop app is released.
+| `merakarobar-latest` | Always the **newest** MeraKarobar | ✅ Shops — download this one |
+| `merakarobar-v1.2.3` | One exact version, kept for history | Going back to an older version |
+| `merakarobar-test-latest` | Newest **test** build | ⚠️ Testing only — not for shops |
+| `merakarobar-test-v1.2.3` | One exact test build | ⚠️ Testing only |
 
 > Tip: on the [Releases](../../releases) page, type the app name (for example
 > `meradarzii`) into the search box to see only that app.
@@ -67,15 +68,19 @@ desktop app is released.
 <details>
 <summary><b>For the MeraSol team: how releases are published</b></summary>
 
-- Releases are created by each app's release script (MeraDarzii:
-  `npm run desktop:release -- --target=prod --notes "What changed"` in
-  `MeraDarzii/frontend`). Don't upload files by hand.
+- Releases are created by each app's release script. Don't upload files by hand.
+  - MeraDarzii (in `MeraDarzii/frontend`): `npm run desktop:installer:prod`, then
+    `npm run desktop:release -- --target=prod --notes "What changed"`
+  - MeraKarobar (in `MeraKarobar/frontend`): `pnpm desktop:installer:prod`, then
+    `pnpm desktop:release --target=prod --notes "What changed"`
+  - Always publish `--target=test` first and check it on your own computer.
 - Each publish makes a version release (`<app>-v<version>`) **and** refreshes
   `<app>-latest` with the same files. Installed apps check `<app>-latest`.
 - Test builds go to `<app>-test-…` and have a separate app id, so they
   install next to the real app and never update it.
 - Never delete or rename a `-latest` release: installed apps would stop
   getting updates.
-- Installed apps look for exactly `meradarzii-latest` (or `meradarzii-test-latest`), so never rename it.
+- Installed apps look for exactly `<app>-latest` (or `<app>-test-latest`), so never rename it.
+- Version releases are never marked as the repo's "Latest", because several apps share this repo.
 
 </details>
